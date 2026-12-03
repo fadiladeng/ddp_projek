@@ -31,8 +31,6 @@ def logout():
     st.session_state.username = ""
     st.session_state.role = ""
     st.rerun()
-
-def login_page():
     
 def login_page():
     st.title("♻️ Sistem Pengelolaan Sampah")
@@ -149,7 +147,6 @@ def login_page():
 
     
 
-   
 
 def dashboard_page():
     st.title("📊 Dashboard")

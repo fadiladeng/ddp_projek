@@ -120,8 +120,8 @@ def login_page():
             elif len(new_username.strip()) < 3:
                 st.error("Username minimal 3 karakter.")
 
-            elif len(new_password) < 8:
-                st.error("Password minimal 8 karakter.")
+            elif len(new_password) < 6:
+                st.error("Password minimal 6 karakter.")
 
             elif new_password != confirm_password:
                 st.error("Konfirmasi password tidak cocok.")

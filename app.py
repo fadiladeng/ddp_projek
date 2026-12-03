@@ -76,10 +76,7 @@ def login_page():
             else:
                 st.error("Username atau password salah.")
 
-        with st.expander("Akun awal untuk pengujian"):
-            st.write("Username: `admin`")
-            st.write("Password: `admin123`")
-
+        
     # =========================
     # HALAMAN BUAT AKUN BARU
     # =========================

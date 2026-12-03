@@ -97,7 +97,7 @@ def login_page():
             new_password = st.text_input(
                 "Buat Password",
                 type="password",
-                placeholder="Minimal 8 karakter"
+                placeholder="Minimal 6 karakter"
             )
 
             confirm_password = st.text_input(

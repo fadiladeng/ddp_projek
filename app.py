@@ -33,30 +33,123 @@ def logout():
     st.rerun()
 
 def login_page():
+    
+def login_page():
     st.title("♻️ Sistem Pengelolaan Sampah")
-    st.subheader("Login Pengguna")
-    st.caption("Masuk untuk mengakses dashboard pengelolaan sampah.")
+    st.caption("Silakan login atau buat akun baru untuk menggunakan sistem.")
 
-    with st.form("login_form"):
-        username = st.text_input("Username")
-        password = st.text_input("Password", type="password")
-        submitted = st.form_submit_button("Login", type="primary", use_container_width=True)
+    tab_login, tab_register = st.tabs([
+        "🔐 Login",
+        "📝 Buat Akun Baru"
+    ])
 
-    if submitted:
-        user = authenticate_user(username.strip(), password)
-        if user:
-            st.session_state.logged_in = True
-            st.session_state.username = user["username"]
-            st.session_state.role = user["role"]
-            st.success("Login berhasil.")
-            st.rerun()
-        else:
-            st.error("Username atau password salah.")
+    # =========================
+    # HALAMAN LOGIN
+    # =========================
+    with tab_login:
+        st.subheader("Login Pengguna")
 
-    with st.expander("Akun awal untuk pengujian"):
-        st.write("Username: `admin`")
-        st.write("Password: `admin123`")
-        st.warning("Segera ganti password awal setelah aplikasi berhasil dijalankan.")
+        with st.form("login_form"):
+            username = st.text_input("Username")
+            password = st.text_input(
+                "Password",
+                type="password"
+            )
+
+            submitted = st.form_submit_button(
+                "Login",
+                type="primary",
+                use_container_width=True
+            )
+
+        if submitted:
+            user = authenticate_user(
+                username.strip(),
+                password
+            )
+
+            if user:
+                st.session_state.logged_in = True
+                st.session_state.username = user["username"]
+                st.session_state.role = user["role"]
+
+                st.success("Login berhasil!")
+                st.rerun()
+            else:
+                st.error("Username atau password salah.")
+
+        with st.expander("Akun awal untuk pengujian"):
+            st.write("Username: `admin`")
+            st.write("Password: `admin123`")
+
+    # =========================
+    # HALAMAN BUAT AKUN BARU
+    # =========================
+    with tab_register:
+        st.subheader("📝 Registrasi Pengguna")
+        st.write("Silakan isi formulir untuk membuat akun baru.")
+
+        with st.form("register_form", clear_on_submit=True):
+
+            new_username = st.text_input(
+                "Buat Username",
+                placeholder="Masukkan username"
+            )
+
+            new_password = st.text_input(
+                "Buat Password",
+                type="password",
+                placeholder="Minimal 8 karakter"
+            )
+
+            confirm_password = st.text_input(
+                "Konfirmasi Password",
+                type="password",
+                placeholder="Masukkan ulang password"
+            )
+
+            register = st.form_submit_button(
+                "Buat Akun Baru",
+                type="primary",
+                use_container_width=True
+            )
+
+        if register:
+
+            if not new_username.strip():
+                st.error("Username wajib diisi.")
+
+            elif len(new_username.strip()) < 3:
+                st.error("Username minimal 3 karakter.")
+
+            elif len(new_password) < 8:
+                st.error("Password minimal 8 karakter.")
+
+            elif new_password != confirm_password:
+                st.error("Konfirmasi password tidak cocok.")
+
+            else:
+                # Semua akun baru otomatis menjadi petugas
+                berhasil = add_user(
+                    new_username.strip(),
+                    new_password,
+                    "petugas"
+                )
+
+                if berhasil:
+                    st.success(
+                        "Akun berhasil dibuat! "
+                        "Silakan masuk menggunakan akun baru."
+                    )
+                else:
+                    st.error(
+                        "Username sudah digunakan. "
+                        "Silakan gunakan username lain."
+                    )
+
+    
+
+   
 
 def dashboard_page():
     st.title("📊 Dashboard")
